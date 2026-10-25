@@ -15,7 +15,7 @@ from sqlalchemy import select, text
 from app.core.exceptions import AppError
 from app.database.models.live import LiveAccount, LiveRun, LiveOrder, LiveEvent
 
-UNSETTLED = {'SENDING', 'UNKNOWN', 'NEW', 'PARTIALLY_FILLED', 'TRIGGERED'}
+UNSETTLED = {'CANCELING', 'SENDING', 'UNKNOWN', 'NEW', 'PARTIALLY_FILLED', 'TRIGGERED'}
 TERMINAL = {'FILLED', 'CANCELED', 'EXPIRED', 'REJECTED', 'ABANDONED'}
 
 

@@ -176,8 +176,22 @@ async def position(adapter, session):
 async def cleanup_protection(db, adapter, session, orders):
     for order in orders:
         if order.role in {'STOP', 'TP'} and order.state not in TERMINAL and order.state != 'READY':
-            await adapter.cancel(session.symbol, order.client_id)
-            order.state = 'CANCELED'
+            result = await adapter.query(session.symbol, order.client_id, conditional=True)
+            state = str(result.get('algoStatus', 'UNKNOWN'))
+            if state not in TERMINAL:
+                try:
+                    await adapter.cancel(session.symbol, order.client_id)
+                except DemoRequestError as exc:
+                    if exc.exchange_code not in {-2011, -2013}:
+                        raise
+                    # Closing the position can expire closePosition algos while
+                    # cancellation is in flight. Not-found alone proves nothing.
+                result = await adapter.query(session.symbol, order.client_id, conditional=True)
+                state = str(result.get('algoStatus', 'UNKNOWN'))
+            if result.get('clientAlgoId') != order.client_id or state not in TERMINAL:
+                raise AppError('DEMO_CANCEL_PENDING', 'Protective order cleanup is not confirmed; reconcile before stopping.', 409)
+            order.result = summarize(result)
+            order.state = state
             await db.commit()
 
 

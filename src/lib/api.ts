@@ -120,6 +120,16 @@ export interface DemoSessionView {
   last_bar: string | null; diagnostics: DemoDiagnostics | null
 }
 
+export interface PortfolioSummary {
+  total_value: number; cash_balance: number; daily_pnl: number; daily_pnl_percent: number
+  weekly_pnl: number; weekly_pnl_percent: number; total_return_pct: number
+  positions: unknown[]
+}
+export interface PortfolioPerformance {
+  equity_curve: { date: string; value: number }[]
+  win_rate_pct: number | null; sharpe_ratio: number | null; max_drawdown_pct: number | null
+}
+
 export const api = {
   futuresDemo: {
     verify: (id: string) => request<any>(`/futures-demo/connections/${id}/verify`, { method: 'POST' }),
@@ -262,8 +272,8 @@ export const api = {
 
   // Portfolio
   portfolio: {
-    get: () => request<any>('/portfolio'),
-    performance: () => request<any>('/portfolio/performance'),
+    get: () => request<PortfolioSummary>('/portfolio'),
+    performance: () => request<PortfolioPerformance>('/portfolio/performance'),
   },
 
   // Errors

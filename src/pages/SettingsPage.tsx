@@ -1,3 +1,4 @@
+import { PageIntro } from '@/components/common/PageIntro'
 import { Bell, CreditCard, Key, Shield, User } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -15,10 +16,7 @@ export function SettingsPage() {
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <div>
-        <h2 className="text-2xl font-bold">Settings</h2>
-        <p className="text-sm text-muted-foreground">Manage your account and platform preferences</p>
-      </div>
+      <PageIntro eyebrow="WORKSPACE / ACCOUNT" title="Make it your workspace." description="Your profile, account security and platform preferences." />
 
       <Tabs defaultValue="profile">
         <TabsList>
@@ -32,17 +30,17 @@ export function SettingsPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Profile Information</CardTitle>
-              <CardDescription>Update your personal details</CardDescription>
+              <CardDescription>Your account details. Profile editing is not available yet.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Full Name</Label>
-                  <Input defaultValue={user.name} />
+                  <Label htmlFor="profile-name">Full Name</Label>
+                  <Input id="profile-name" defaultValue={user.name} readOnly />
                 </div>
                 <div className="space-y-2">
-                  <Label>Email</Label>
-                  <Input defaultValue={user.email} type="email" />
+                  <Label htmlFor="profile-email">Email</Label>
+                  <Input id="profile-email" defaultValue={user.email} type="email" readOnly />
                 </div>
               </div>
               <Button variant="gradient" disabled title="Profile editing is not available yet">Save Changes</Button>
@@ -53,7 +51,7 @@ export function SettingsPage() {
         <TabsContent value="notifications">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Notification Preferences</CardTitle>
+              <CardTitle className="text-base">Notification Preferences</CardTitle><CardDescription>Notifications are not configurable yet.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {[
@@ -67,7 +65,7 @@ export function SettingsPage() {
                     <p className="text-sm font-medium">{item.label}</p>
                     <p className="text-xs text-muted-foreground">{item.desc}</p>
                   </div>
-                  <Switch disabled />
+                  <Switch disabled aria-label={item.label} />
                 </div>
               ))}
             </CardContent>
@@ -85,14 +83,14 @@ export function SettingsPage() {
             <CardContent className="space-y-6">
               <div className="space-y-4">
                 <div className="space-y-2">
-                  <Label>Current Password</Label>
-                  <Input type="password" />
+                  <Label htmlFor="current-password">Current Password</Label>
+                  <Input id="current-password" type="password" disabled />
                 </div>
                 <div className="space-y-2">
-                  <Label>New Password</Label>
-                  <Input type="password" />
+                  <Label htmlFor="settings-new-password">New Password</Label>
+                  <Input id="settings-new-password" type="password" disabled />
                 </div>
-                <Button variant="outline" disabled>Update Password</Button>
+                <Button variant="outline" disabled>Update Password</Button><p className="text-xs text-muted-foreground">Use the password reset link on the sign-in page to change your password.</p>
               </div>
               <Separator />
               <AccountSecurityPanel />

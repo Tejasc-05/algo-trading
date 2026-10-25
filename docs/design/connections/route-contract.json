@@ -1,0 +1,238 @@
+[
+  {
+    "path": "/api/futures-demo/connections/{}/verify",
+    "registered": true
+  },
+  {
+    "path": "/api/futures-demo/sessions",
+    "registered": true
+  },
+  {
+    "path": "/api/futures-demo/sessions",
+    "registered": true
+  },
+  {
+    "path": "/api/futures-demo/sessions/{}/tick",
+    "registered": true
+  },
+  {
+    "path": "/api/futures-demo/sessions/{}/stop",
+    "registered": true
+  },
+  {
+    "path": "/api/futures-demo/sessions/{}/resume",
+    "registered": true
+  },
+  {
+    "path": "/api/futures-demo/sessions/{}/orders",
+    "registered": true
+  },
+  {
+    "path": "/api/auth/browser/register",
+    "registered": true
+  },
+  {
+    "path": "/api/auth/browser/login",
+    "registered": true
+  },
+  {
+    "path": "/api/auth/browser/session",
+    "registered": true
+  },
+  {
+    "path": "/api/auth/browser/logout",
+    "registered": true
+  },
+  {
+    "path": "/api/auth/me",
+    "registered": true
+  },
+  {
+    "path": "/api/auth/forgot-password",
+    "registered": true
+  },
+  {
+    "path": "/api/auth/reset-password",
+    "registered": true
+  },
+  {
+    "path": "/api/security/status",
+    "registered": true
+  },
+  {
+    "path": "/api/security/email/request",
+    "registered": true
+  },
+  {
+    "path": "/api/security/email/verify",
+    "registered": true
+  },
+  {
+    "path": "/api/security/mfa/enroll",
+    "registered": true
+  },
+  {
+    "path": "/api/security/mfa/confirm",
+    "registered": true
+  },
+  {
+    "path": "/api/security/step-up",
+    "registered": true
+  },
+  {
+    "path": "/api/live/readiness",
+    "registered": true
+  },
+  {
+    "path": "/api/live/connections/{}/verify",
+    "registered": true
+  },
+  {
+    "path": "/api/live/accounts",
+    "registered": true
+  },
+  {
+    "path": "/api/strategies/validate-graph",
+    "registered": true
+  },
+  {
+    "path": "/api/strategies",
+    "registered": true
+  },
+  {
+    "path": "/api/strategies/{}",
+    "registered": true
+  },
+  {
+    "path": "/api/strategies",
+    "registered": true
+  },
+  {
+    "path": "/api/strategies/{}",
+    "registered": true
+  },
+  {
+    "path": "/api/strategies/{}",
+    "registered": true
+  },
+  {
+    "path": "/api/strategies/{}/validate",
+    "registered": true
+  },
+  {
+    "path": "/api/strategies/{}/execute",
+    "registered": true
+  },
+  {
+    "path": "/api/market/ticker",
+    "registered": true
+  },
+  {
+    "path": "/api/market/ohlcv",
+    "registered": true
+  },
+  {
+    "path": "/api/sentiment/health/{}",
+    "registered": true
+  },
+  {
+    "path": "/api/sentiment/reviews/{}",
+    "registered": true
+  },
+  {
+    "path": "/api/sentiment/reviews/item/{}",
+    "registered": true
+  },
+  {
+    "path": "/api/sentiment/export/{}",
+    "registered": true
+  },
+  {
+    "path": "/api/sentiment/status",
+    "registered": true
+  },
+  {
+    "path": "/api/sentiment/{}",
+    "registered": true
+  },
+  {
+    "path": "/api/backtest",
+    "registered": true
+  },
+  {
+    "path": "/api/backtest/{}",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/usage",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/start",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/stop",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/resume",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/tick",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/accounts",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/positions",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/performance",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/account",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/trades",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/orders",
+    "registered": true
+  },
+  {
+    "path": "/api/paper-trading/simulate-fill",
+    "registered": true
+  },
+  {
+    "path": "/api/exchanges/connect",
+    "registered": true
+  },
+  {
+    "path": "/api/exchanges",
+    "registered": true
+  },
+  {
+    "path": "/api/exchanges/{}",
+    "registered": true
+  },
+  {
+    "path": "/api/exchanges/{}/test",
+    "registered": true
+  },
+  {
+    "path": "/api/portfolio",
+    "registered": true
+  },
+  {
+    "path": "/api/portfolio/performance",
+    "registered": true
+  }
+]

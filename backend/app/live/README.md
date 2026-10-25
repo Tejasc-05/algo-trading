@@ -13,3 +13,5 @@ An ENTRY pins an entry cycle. STOP, TP and CLOSE intents belong to that cycle, a
 These guarantees do not constitute a complete execution service. The caller still needs validated pinned graphs, current exchange filters/account state, explicit operator and user limits, transfer-adjusted persistent risk accounting, protection confirmation, independent recovery/monitoring, user-stream and REST reconciliation, fill/fee/funding accounting and durable alerts. `entries_allowed` is an internal orchestrator input, not a public release toggle or authorization mechanism. It must remain unreachable from a user-supplied request until the complete orchestrator and acceptance evidence exist.
 
 See [the multi-user release record](../../docs/MULTI_USER_RELEASE.md) for the current blockers and isolated verification commands.
+
+Persistent risk and independent observation/recovery are documented in [LIVE_RISK_RECOVERY.md](../../docs/LIVE_RISK_RECOVERY.md). The production adapter remains read-only; fixture-tested close/cancel paths are not an enabled funded writer.

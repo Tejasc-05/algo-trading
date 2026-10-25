@@ -1,0 +1,83 @@
+[
+  {
+    "path": "/sentiment",
+    "width": 1440,
+    "violations": 0,
+    "layout": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "path": "/sentiment",
+    "width": 768,
+    "violations": 0,
+    "layout": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "path": "/sentiment",
+    "width": 390,
+    "violations": 0,
+    "layout": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "path": "/settings",
+    "width": 1440,
+    "violations": 0,
+    "layout": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "path": "/settings",
+    "width": 768,
+    "violations": 0,
+    "layout": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "path": "/settings",
+    "width": 390,
+    "violations": 0,
+    "layout": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "path": "/login",
+    "width": 1440,
+    "violations": 0,
+    "layout": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "path": "/login",
+    "width": 768,
+    "violations": 0,
+    "layout": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "path": "/login",
+    "width": 390,
+    "violations": 0,
+    "layout": {
+      "width": 390,
+      "scroll": 390
+    }
+  }
+]

@@ -1,0 +1,1197 @@
+{
+  "notice": "Real HTTP/API/auth/graph/paper logic; disposable SQLite, fake Redis and injected candles. No exchange or email service.",
+  "checks": [
+    "Browser registration, cookie session and protected navigation",
+    "Strategy graph validation, persistence and reload",
+    "Strategy execution connects to the real evaluator",
+    "Global search opens saved graphs and prefills paper symbols",
+    "Paper account creation and account-scoped reads",
+    "Paper evaluation, WebSocket event and pause/resume",
+    "All protected route API reads and production gates",
+    "Logout revokes access; login restores saved data"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/browser/register",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/strategies/validate-graph",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/strategies",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies/f57a3cc3-66b1-4e36-9123-5a17b594e10f",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/strategies/validate-graph",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/strategies/f57a3cc3-66b1-4e36-9123-5a17b594e10f",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/strategies/f57a3cc3-66b1-4e36-9123-5a17b594e10f/validate",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/strategies/f57a3cc3-66b1-4e36-9123-5a17b594e10f/execute",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies/f57a3cc3-66b1-4e36-9123-5a17b594e10f",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper-trading/start",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/account",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/positions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/performance",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper-trading/tick",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/account",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/positions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/account",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/positions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/account",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/positions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/performance",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper-trading/stop",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/account",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/positions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/account",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/positions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/account",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/positions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/paper-trading/resume",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/account",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/positions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/account",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/accounts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/positions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/futures-demo/sessions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchanges",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/live/readiness",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/futures-demo/sessions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchanges",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/live/readiness",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchanges",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchanges",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/sentiment/health/BTC",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/sentiment/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/sentiment/BTC",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/sentiment/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/sentiment/health/BTC",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/sentiment/BTC",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/sentiment/health/BTC",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchanges",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/futures-demo/sessions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/live/readiness",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchanges",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/futures-demo/sessions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/live/readiness",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchanges",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchanges",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/browser/logout",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/browser/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/browser/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/usage",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/paper-trading/trades",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategies",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "websocketEvents": 2
+}

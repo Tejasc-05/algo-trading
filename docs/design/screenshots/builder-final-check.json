@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1440,
+    "violations": 0,
+    "layout": {
+      "width": 1440,
+      "scroll": 1440
+    }
+  },
+  {
+    "width": 768,
+    "violations": 0,
+    "layout": {
+      "width": 768,
+      "scroll": 768
+    }
+  },
+  {
+    "width": 390,
+    "violations": 0,
+    "layout": {
+      "width": 390,
+      "scroll": 390
+    }
+  }
+]

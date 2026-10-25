@@ -1,10 +1,10 @@
+import { PageIntro } from '@/components/common/PageIntro'
 import { motion } from 'framer-motion'
 import { Award, BarChart3, Percent, TrendingDown } from 'lucide-react'
 import { StatCard } from '@/components/common/StatCard'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   EquityChart,
-  MonthlyReturnsChart,
 } from '@/components/charts/RechartsComponents'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
@@ -20,31 +20,25 @@ export function PortfolioPage() {
   const stats = portfolio ? { ...portfolio, win_rate: performance?.win_rate_pct,
     sharpe_ratio: performance?.sharpe_ratio, max_drawdown: performance?.max_drawdown_pct } : null
   const equityData = performance?.equity_curve ?? []
-  const monthlyData = performance?.monthly_returns ?? []
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 portfolio-screen">
       {(error || performanceError) && <p role="alert" className="text-sm text-destructive">{error || performanceError}</p>}
-      <div>
-        <h2 className="text-2xl font-bold">Portfolio Analytics</h2>
-        <p className="text-sm text-muted-foreground">
-          Institutional-grade performance metrics and risk analysis
-        </p>
-      </div>
+      <PageIntro eyebrow="INTELLIGENCE / PERFORMANCE" title="Know your performance." description="The returns you earned. The risk you took. Your paper portfolio, in perspective."><span className="outline-label">PAPER PORTFOLIO</span></PageIntro>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           title="Win Rate"
           value={stats?.win_rate != null ? `${stats.win_rate}%` : '—'}
           change={stats?.win_rate != null ? 'Based on your trades' : 'No data yet'}
-          changeType="positive"
+          changeType="neutral"
           icon={<Percent className="h-5 w-5" />}
         />
         <StatCard
           title="Sharpe Ratio"
           value={stats?.sharpe_ratio != null ? String(stats.sharpe_ratio) : '—'}
-          change="Risk-adjusted return"
-          changeType="positive"
+          change={stats?.sharpe_ratio == null ? 'Not reported' : 'Risk-adjusted return'}
+          changeType={stats?.sharpe_ratio == null ? 'neutral' : stats.sharpe_ratio >= 0 ? 'positive' : 'negative'}
           icon={<Award className="h-5 w-5" />}
           delay={0.1}
         />
@@ -60,19 +54,21 @@ export function PortfolioPage() {
           title="Total Return"
           value={stats?.total_return_pct != null ? `${stats.total_return_pct > 0 ? '+' : ''}${stats.total_return_pct}%` : '—'}
           change="All-time"
-          changeType={stats?.total_return_pct != null && stats.total_return_pct >= 0 ? 'positive' : 'negative'}
+          changeType={stats?.total_return_pct == null ? 'neutral' : stats.total_return_pct >= 0 ? 'positive' : 'negative'}
           icon={<BarChart3 className="h-5 w-5" />}
           delay={0.3}
         />
       </div>
 
-      <Card>
+      <Card className="portfolio-equity">
         <CardHeader>
-          <CardTitle className="text-base">Equity Curve</CardTitle>
+          <CardTitle className="text-base">Realized equity curve</CardTitle>
         </CardHeader>
         <CardContent>
-          {loading ? (
+          {loading || perfLoading ? (
             <div className="h-[300px] flex items-center justify-center text-muted-foreground text-sm">Loading…</div>
+          ) : performanceError ? (
+            <EmptyState message="Equity history is unavailable. Try again later." />
           ) : equityData.length > 1 ? (
             <EquityChart data={equityData} className="min-h-[300px]" />
           ) : (
@@ -81,19 +77,13 @@ export function PortfolioPage() {
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="portfolio-details grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Monthly Returns</CardTitle>
           </CardHeader>
           <CardContent>
-            {perfLoading ? (
-              <div className="h-48 flex items-center justify-center text-muted-foreground text-sm">Loading…</div>
-            ) : monthlyData.length > 0 ? (
-              <MonthlyReturnsChart data={monthlyData} />
-            ) : (
-              <EmptyState message="No monthly return data yet." />
-            )}
+            <EmptyState message="Monthly return reporting is not available yet." />
           </CardContent>
         </Card>
 
@@ -108,8 +98,6 @@ export function PortfolioPage() {
                   { label: 'Win Rate', value: stats.win_rate != null ? `${stats.win_rate}%` : '—', desc: 'Profitable trades / total trades' },
                   { label: 'Sharpe Ratio', value: stats.sharpe_ratio ?? '—', desc: 'Risk-adjusted return' },
                   { label: 'Max Drawdown', value: stats.max_drawdown != null ? `${stats.max_drawdown}%` : '—', desc: 'Largest peak-to-trough drop' },
-                  { label: 'Total Trades', value: stats.total_trades ?? 0, desc: 'Completed trades' },
-                  { label: 'Avg Trade P&L', value: stats.avg_trade != null ? `$${stats.avg_trade}` : '—', desc: 'Average profit/loss per trade' },
                   { label: 'Total Return', value: stats.total_return_pct != null ? `${stats.total_return_pct}%` : '—', desc: 'All-time return' },
                 ].map((metric, i) => (
                   <motion.div

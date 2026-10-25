@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion'
-import { Bot, DollarSign, TrendingDown, TrendingUp, Wallet } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { PageIntro } from '@/components/common/PageIntro'
+import { Button } from '@/components/ui/button'
+import { ArrowUpRight, Activity, Bot, DollarSign, TrendingDown, TrendingUp, Wallet, Workflow, ShieldCheck } from 'lucide-react'
 import { StatCard } from '@/components/common/StatCard'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -29,7 +32,7 @@ export function DashboardPage() {
   const { data: strategies, loading: strategiesLoading, error: strategiesError } = useApi(() => api.strategies.list())
   const { data: trades, loading: tradesLoading, error: tradesError } = useApi(() => api.paperTrading.getTrades())
 
-  const { data: performance } = useApi(() => api.portfolio.performance())
+  const { data: performance, loading: performanceLoading, error: performanceError } = useApi(() => api.portfolio.performance())
   const loading = portfolioLoading || strategiesLoading || tradesLoading
 
   if (loading) return <DashboardSkeleton />
@@ -39,7 +42,11 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {(portfolioError || strategiesError || tradesError) && <p role="alert" className="text-sm text-destructive">{portfolioError || strategiesError || tradesError}</p>}
+      <PageIntro eyebrow="WORKSPACE / OVERVIEW" title="Your trading, in focus." description="A clear view of your strategies, paper performance and next move.">
+        <Button asChild variant="outline"><Link to="/paper-trading">Paper accounts</Link></Button><Button asChild><Link to="/strategy-builder"><Workflow size={15} /> Create strategy <ArrowUpRight size={15} /></Link></Button>
+      </PageIntro>
+      <div className="execution-path"><div className="execution-step"><Workflow size={19} /><div><strong>Your strategy lifecycle</strong><small>From idea to informed decision</small></div></div>{[{to:'/strategy-builder',n:'01',title:'Build the logic',desc:'Compose your algorithm'},{to:'/paper-trading',n:'02',title:'Test with paper',desc:'Virtual funds. Real feedback.'},{to:'/portfolio',n:'03',title:'Review the results',desc:'Measure performance & risk'}].map(step => <Link key={step.n} to={step.to} className="execution-step"><span className="execution-number">{step.n}</span><div><strong>{step.title}</strong><small>{step.desc}</small></div><ArrowUpRight size={12} className="ml-auto text-muted-foreground" /></Link>)}</div>
+      {(portfolioError || strategiesError || tradesError || performanceError) && <p role="alert" className="text-sm text-destructive">{portfolioError || strategiesError || tradesError || performanceError}</p>}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -47,7 +54,7 @@ export function DashboardPage() {
       >
         <StatCard
           title="Portfolio Value"
-          value={stats ? formatCurrency(stats.total_value ?? 0) : '$0.00'}
+          value={stats ? formatCurrency(stats.total_value ?? 0) : '—'}
           change={stats ? formatPercent(stats.daily_pnl_percent ?? 0) : '—'}
           changeType={stats && (stats.daily_pnl_percent ?? 0) >= 0 ? 'positive' : 'negative'}
           icon={<Wallet className="h-5 w-5" />}
@@ -55,7 +62,7 @@ export function DashboardPage() {
         />
         <StatCard
           title="Daily P&L"
-          value={stats ? formatCurrency(stats.daily_pnl ?? 0) : '$0.00'}
+          value={stats ? formatCurrency(stats.daily_pnl ?? 0) : '—'}
           change={stats ? formatPercent(stats.daily_pnl_percent ?? 0) : '—'}
           changeType={stats && (stats.daily_pnl ?? 0) >= 0 ? 'positive' : 'negative'}
           icon={<DollarSign className="h-5 w-5" />}
@@ -71,7 +78,7 @@ export function DashboardPage() {
         />
         <StatCard
           title="Strategies"
-          value={String(strategies?.length ?? 0)}
+          value={strategies ? String(strategies.length) : '—'}
           change={strategies?.length ? `${strategies.length} total` : 'No strategies yet'}
           changeType="neutral"
           icon={<Bot className="h-5 w-5" />}
@@ -80,26 +87,27 @@ export function DashboardPage() {
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-2">
+        <Card className="lg:col-span-2 dashboard-equity">
           <CardHeader>
-            <CardTitle className="text-base">Portfolio Equity Curve</CardTitle>
+            <div className="panel-heading"><CardTitle className="text-base">Portfolio equity</CardTitle><span className="data-caption">REALIZED PAPER PERFORMANCE</span></div>
           </CardHeader>
           <CardContent>
-            {equityData.length > 1 ? (
+            {performanceLoading ? <p role="status" className="chart-empty">Loading performance…</p> : performanceError ? <p className="chart-empty">Equity history is unavailable. Try again later.</p> : equityData.length > 1 ? (
               <EquityChart data={equityData} />
             ) : (
-              <EmptyState message="No equity data yet — start paper trading to see your equity curve." />
+              <div className="chart-empty"><Activity size={25} /><p>Your equity story starts with your first paper account.</p><Link to="/paper-trading" className="empty-action">Start paper trading <ArrowUpRight size={14} /></Link></div>
             )}
           </CardContent>
         </Card>
 
+        <div className="dashboard-rail space-y-5">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">My Strategies</CardTitle>
+            <div className="panel-heading"><CardTitle className="text-base">Strategy library</CardTitle><Workflow size={16} className="text-muted-foreground" /></div>
           </CardHeader>
           <CardContent className="space-y-3">
             {!strategies || strategies.length === 0 ? (
-              <EmptyState message="No strategies yet. Go to Strategy Builder to create one." />
+              <div className="py-8"><ShieldCheck size={27} className="text-muted-foreground mb-5" /><p className="text-sm mb-2">An idea is a good place to start.</p><p className="text-xs text-muted-foreground">Connect indicators and actions, or start from an editable template.</p><Link to="/strategy-builder" className="empty-action mt-3">Build a strategy <ArrowUpRight size={14} /></Link></div>
             ) : (
               strategies.slice(0, 5).map((s: any) => (
                 <div key={s.id} className="flex items-center justify-between py-2 border-b border-border last:border-0">
@@ -115,11 +123,35 @@ export function DashboardPage() {
             )}
           </CardContent>
         </Card>
+      {performance && (
+        <Card>
+          <CardHeader className="flex flex-row flex-wrap gap-3 items-center justify-between">
+            <CardTitle className="text-base">Risk Summary</CardTitle>
+            <div className="flex items-center gap-1 text-sm text-destructive">
+              <TrendingDown className="h-4 w-4" />
+              Drawdown: {performance.max_drawdown_pct == null ? '—' : `${performance.max_drawdown_pct.toFixed(2)}%`}
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <p className="text-muted-foreground text-xs">Win Rate</p>
+                <p className="font-mono font-semibold">{performance.win_rate_pct == null ? '—' : `${performance.win_rate_pct}%`}</p>
+              </div>
+              <div>
+                <p className="text-muted-foreground text-xs">Sharpe Ratio</p>
+                <p className="font-mono font-semibold">{performance.sharpe_ratio ?? '—'}</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+        </div>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Recent Paper Trades</CardTitle>
+          <div className="panel-heading"><CardTitle className="text-base">Recent paper trades</CardTitle><Link to="/paper-trading" className="text-xs text-muted-foreground hover:text-primary">View accounts ↗</Link></div>
         </CardHeader>
         <CardContent>
           {!trades || trades.length === 0 ? (
@@ -146,8 +178,8 @@ export function DashboardPage() {
                     </TableCell>
                     <TableCell className="text-right font-mono">{trade.quantity}</TableCell>
                     <TableCell className="text-right font-mono">{formatCurrency(trade.price ?? 0)}</TableCell>
-                    <TableCell className={cn('text-right font-mono', (trade.pnl ?? 0) >= 0 ? 'text-success' : 'text-destructive')}>
-                      {(trade.pnl ?? 0) >= 0 ? '+' : ''}{formatCurrency(trade.pnl ?? 0)}
+                    <TableCell className={cn('text-right font-mono', trade.pnl == null ? 'text-muted-foreground' : trade.pnl >= 0 ? 'text-success' : 'text-destructive')}>
+                      {trade.pnl == null ? '—' : `${trade.pnl >= 0 ? '+' : ''}${formatCurrency(trade.pnl)}`}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -157,37 +189,7 @@ export function DashboardPage() {
         </CardContent>
       </Card>
 
-      {stats?.max_drawdown !== undefined && (
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-base">Risk Summary</CardTitle>
-            <div className="flex items-center gap-1 text-sm text-destructive">
-              <TrendingDown className="h-4 w-4" />
-              Max DD: {formatPercent(stats.max_drawdown)}
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
-              <div>
-                <p className="text-muted-foreground text-xs">Win Rate</p>
-                <p className="font-mono font-semibold">{stats.win_rate ?? 0}%</p>
-              </div>
-              <div>
-                <p className="text-muted-foreground text-xs">Sharpe Ratio</p>
-                <p className="font-mono font-semibold">{stats.sharpe_ratio ?? '—'}</p>
-              </div>
-              <div>
-                <p className="text-muted-foreground text-xs">Total Trades</p>
-                <p className="font-mono font-semibold">{stats.total_trades ?? 0}</p>
-              </div>
-              <div>
-                <p className="text-muted-foreground text-xs">Avg Trade</p>
-                <p className="font-mono font-semibold">{formatCurrency(stats.avg_trade ?? 0)}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      )}
+
     </div>
   )
 }

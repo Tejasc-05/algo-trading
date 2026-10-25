@@ -1,3 +1,4 @@
+import { PageIntro } from '@/components/common/PageIntro'
 import { SentimentValidation } from '@/components/SentimentValidation'
 import { useState } from 'react'
 import { Brain, ExternalLink, MessageCircle, Newspaper } from 'lucide-react'
@@ -52,10 +53,7 @@ export function SentimentPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold">Sentiment Analysis</h2>
-          <p className="text-sm text-muted-foreground">Financial news headlines scored by FinBERT. Analysis only; no trading orders.</p>
-        </div>
+        <PageIntro eyebrow="INTELLIGENCE / NEWS SIGNALS" title="Read between the headlines." description="Financial news scored by FinBERT. Source context and confidence, alongside the signal." />
         <div className="flex items-end gap-3">
           <label className="text-sm">Asset
             <select aria-label="Sentiment asset" className="block bg-secondary border border-border rounded-md p-2 mt-1 min-h-11" value={symbol} onChange={event => setSymbol(event.target.value)}>

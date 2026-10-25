@@ -1,0 +1,17 @@
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 65%]
+........................................................................ [ 87%]
+..........................................                               [100%]
+=============================== warnings summary ===============================
+tests/test_audit_regressions.py: 6 warnings
+tests/test_paper_simulation.py: 7 warnings
+  /Users/shreyas/Downloads/algo_trading-frontend/backend/tests/test_paper_simulation.py:20: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    stamps = pd.date_range(end=pd.Timestamp.now(tz='UTC').floor('h') - pd.Timedelta(hours=1), periods=100, freq='h')
+
+tests/test_safety_regressions.py::test_tick_is_idempotent_per_closed_candle
+  /Users/shreyas/Downloads/algo_trading-frontend/backend/tests/test_safety_regressions.py:175: DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated, and will raise an error in the future. This includes implicit conversion of bare integers (e.g. `+ 1`). Please use a specific unit instead.
+    candles.timestamp = pd.date_range(end=pd.Timestamp.now(tz="UTC").floor("h") - pd.Timedelta(hours=1), periods=len(candles), freq="h")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+330 passed, 14 warnings in 57.40s

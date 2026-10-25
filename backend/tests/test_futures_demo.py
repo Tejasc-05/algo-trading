@@ -246,3 +246,41 @@ async def test_futures_graph_rejected_by_spot_paper(client,auth_headers,monkeypa
     response=await client.post('/api/paper-trading/start',headers=auth_headers,json={'strategy_id':payload['strategy_id'],'symbol':'BTC/USDT'})
     assert response.status_code==422
     assert response.json()['error']['code']=='FUTURES_DEMO_REQUIRED'
+
+
+@pytest.mark.parametrize('expire_during_cancel',[False,True])
+async def test_stop_accepts_exchange_expired_protection_only_after_query_confirmation(client,auth_headers,monkeypatch,expire_during_cancel):
+    session,_=await activate(client,auth_headers,monkeypatch)
+    url=f"/api/futures-demo/sessions/{session['id']}"
+    assert (await client.post(url+'/tick',headers=auth_headers)).status_code==200
+    original_order=FakeDemo.order
+    original_cancel=FakeDemo.cancel
+    async def closing(self,params,conditional=False):
+        result=await original_order(self,params,conditional)
+        if params.get('reduceOnly')=='true' and not expire_during_cancel:
+            for value in self.queries.values():
+                if value.get('algoStatus')=='NEW': value['algoStatus']='EXPIRED'
+        return result
+    async def expired_cancel(self,symbol,client_id):
+        if expire_during_cancel: self.queries[client_id]['algoStatus']='EXPIRED'
+        if self.queries[client_id].get('algoStatus')=='EXPIRED':
+            raise DemoRequestError(code=-2011)
+        return await original_cancel(self,symbol,client_id)
+    monkeypatch.setattr(FakeDemo,'order',closing)
+    monkeypatch.setattr(FakeDemo,'cancel',expired_cancel)
+    response=await client.post(url+'/stop',headers=auth_headers)
+    assert response.status_code==200 and response.json()['status']=='stopped'
+    assert len([call for call in FakeDemo.calls if call.get('reduceOnly')=='true'])==1
+    orders=(await client.get(url+'/orders',headers=auth_headers)).json()
+    assert all(row['state']=='EXPIRED' for row in orders if row['role'] in {'STOP','TP'})
+
+
+async def test_cancel_not_found_does_not_prove_protection_is_gone(client,auth_headers,monkeypatch):
+    session,_=await activate(client,auth_headers,monkeypatch)
+    url=f"/api/futures-demo/sessions/{session['id']}"
+    await client.post(url+'/tick',headers=auth_headers)
+    async def not_found(self,symbol,client_id): raise DemoRequestError(code=-2011)
+    monkeypatch.setattr(FakeDemo,'cancel',not_found)
+    response=await client.post(url+'/stop',headers=auth_headers)
+    assert response.status_code==409 and response.json()['error']['code']=='DEMO_CANCEL_PENDING'
+    assert (await client.get('/api/futures-demo/sessions',headers=auth_headers)).json()[0]['status']!='stopped'

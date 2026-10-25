@@ -1,3 +1,5 @@
+import { ShieldCheck } from 'lucide-react'
+import { PageIntro } from '@/components/common/PageIntro'
 import { motion } from 'framer-motion'
 import { Activity, ArrowDownLeft, ArrowUpRight, Wallet } from 'lucide-react'
 import { StatCard } from '@/components/common/StatCard'
@@ -51,10 +53,10 @@ export function PaperTradingPage() {
   const current = account.data?.id === accountId ? account.data : null
   const quoteCurrency = current?.currency ?? symbol.split('/')[1]?.toUpperCase() ?? 'USDT'
   const money = (value: number | null | undefined) => value == null ? '—' : `${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: quoteCurrency === 'USDT' ? 2 : 8 })} ${quoteCurrency}`
-  const paperWallet = { balance: current?.balance ?? 0,
-    equity: current?.equity ?? 0, available: current?.balance ?? 0,
-    marginUsed: current?.margin_used ?? 0, totalPnl: current?.total_pnl ?? 0,
-    totalPnlPercent: current?.total_pnl_percent ?? 0 }
+  const paperWallet = { balance: current?.balance,
+    equity: current?.equity, available: current?.balance,
+    marginUsed: current?.margin_used, totalPnl: current?.total_pnl,
+    totalPnlPercent: current?.total_pnl_percent }
   const paperPerformanceData = performance.loading ? [] : performance.data?.equity_curve ?? []
   const paperTradeFeed = (trades.loading ? [] : trades.data ?? []).map((t: any) => ({
     id: t.id, action: t.side.toUpperCase(), pair: t.symbol, amount: t.quantity,
@@ -92,19 +94,46 @@ export function PaperTradingPage() {
   }
   const selectStyle = 'min-h-11 w-full rounded-lg border border-border bg-background px-3 text-sm'
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold">Paper Trading</h2>
-        <p className="text-sm text-muted-foreground">
-          Practice with virtual funds — no real money at risk
-        </p>
-      </div>
+    <div className="space-y-6 paper-screen">
+      <PageIntro eyebrow="EXECUTION / PAPER ENVIRONMENT" title="Test the idea. Learn the trade." description="Run saved strategies, inspect positions and refine your approach with virtual funds." />
+      <div className="mode-banner"><ShieldCheck size={18} className="shrink-0" /><span><strong>Simulation environment</strong> · All balances, fills and positions on this screen use virtual funds.</span></div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <StatCard
+          title="Virtual Balance"
+          value={money(paperWallet.balance)}
+          icon={<Wallet className="h-5 w-5" />}
+        />
+        <StatCard
+          title="Total Equity"
+          value={money(paperWallet.equity)}
+          change={paperWallet.totalPnlPercent == null ? 'No account selected' : formatPercent(paperWallet.totalPnlPercent)}
+          changeType={paperWallet.totalPnl == null ? "neutral" : paperWallet.totalPnl >= 0 ? "positive" : "negative"}
+          icon={<Activity className="h-5 w-5" />}
+          delay={0.1}
+        />
+        <StatCard
+          title="Available"
+          value={money(paperWallet.available)}
+          change={`Margin: ${money(paperWallet.marginUsed)}`}
+          changeType="neutral"
+          delay={0.2}
+        />
+        <StatCard
+          title="Total P&L"
+          value={money(paperWallet.totalPnl)}
+          change={paperWallet.totalPnlPercent == null ? 'No account selected' : formatPercent(paperWallet.totalPnlPercent)}
+          changeType={paperWallet.totalPnl == null ? "neutral" : paperWallet.totalPnl >= 0 ? "positive" : "negative"}
+          icon={<ArrowUpRight className="h-5 w-5" />}
+          delay={0.3}
+        />
+      </div>
+      <div className="paper-account-grid">
       <Card>
         <CardHeader><CardTitle className="text-base">New paper account</CardTitle></CardHeader>
         <CardContent>
           <form className="space-y-4" onSubmit={e => { e.preventDefault(); void act('start') }}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="space-y-2 text-sm">Saved strategy<select aria-label="Saved strategy" required value={strategyId} onChange={e => setStrategyId(e.target.value)} className={selectStyle}>
                 <option value="">Choose a saved strategy</option>
                 {(strategies.data ?? []).map((s: any) => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -149,40 +178,13 @@ export function PaperTradingPage() {
           <p className="text-xs text-muted-foreground">Pause cancels pending orders and retains positions; simulated protection and funding wait until resume. Stop & close exits positions using public market prices and pauses the account. Both actions affect virtual funds only.</p>
           <PaperDiagnostics account={current} />
         </>}
-        {!current && <p className="text-sm text-muted-foreground">{accountId ? 'Loading selected account…' : 'Save a strategy and start a paper account to see results.'}</p>}
+        {!current && account.error && <Button variant="outline" onClick={refresh} disabled={account.loading}>Refresh status</Button>}
+        {!current && <p className="text-sm text-muted-foreground">{account.error ? 'Unable to load the selected account. Try Refresh status.' : accountId ? 'Loading selected account…' : 'Save a strategy and start a paper account to see results.'}</p>}
       </CardContent></Card>
+      </div>
       {actionError && <p role="alert" className="text-sm text-destructive">{actionError}</p>}
       {(accounts.error || account.error || portfolio.error || trades.error || performance.error || strategies.error) && <p role="alert" className="text-sm text-destructive">{accounts.error || account.error || portfolio.error || trades.error || performance.error || strategies.error}</p>}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          title="Virtual Balance"
-          value={money(paperWallet.balance)}
-          icon={<Wallet className="h-5 w-5" />}
-        />
-        <StatCard
-          title="Total Equity"
-          value={money(paperWallet.equity)}
-          change={formatPercent(paperWallet.totalPnlPercent)}
-          changeType={paperWallet.totalPnl >= 0 ? "positive" : "negative"}
-          icon={<Activity className="h-5 w-5" />}
-          delay={0.1}
-        />
-        <StatCard
-          title="Available"
-          value={money(paperWallet.available)}
-          change={`Margin: ${money(paperWallet.marginUsed)}`}
-          changeType="neutral"
-          delay={0.2}
-        />
-        <StatCard
-          title="Total P&L"
-          value={money(paperWallet.totalPnl)}
-          change={formatPercent(paperWallet.totalPnlPercent)}
-          changeType={paperWallet.totalPnl >= 0 ? "positive" : "negative"}
-          icon={<ArrowUpRight className="h-5 w-5" />}
-          delay={0.3}
-        />
-      </div>
+
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2">

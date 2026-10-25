@@ -23,15 +23,16 @@ export function MainLayout() {
 
   return (
     <div className="min-h-screen">
+      <a href="#workspace-content" className="skip-link">Skip to content</a>
       <Sidebar />
       <TopNavbar title={title} />
-      <main
+      <main id="workspace-content" tabIndex={-1}
         className={cn(
-          'pt-16 pb-20 lg:pb-6 px-4 lg:px-6 transition-all duration-250 min-h-screen',
-          sidebarCollapsed ? 'lg:pl-[88px]' : 'lg:pl-[276px]'
+          'workspace-main',
+          sidebarCollapsed ? 'lg:ml-[72px]' : 'lg:ml-[228px]'
         )}
       >
-        <Outlet />
+        <div key={location.pathname} className="route-content" data-route={location.pathname.slice(1)}><Outlet /></div>
       </main>
       <MobileNav />
     </div>

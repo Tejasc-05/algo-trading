@@ -9,12 +9,14 @@ import {
   MiniMap,
   ReactFlow,
   type Connection,
+  type ReactFlowInstance,
   type EdgeChange,
   type Node,
   type NodeChange,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { Play, Save, Trash2 } from 'lucide-react'
+import { useReducedMotion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -33,6 +35,8 @@ import { useApi } from '@/hooks/useApi'
 let nodeId = 100
 
 export function StrategyCanvas() {
+  const reducedMotion = useReducedMotion()
+  const flow = useRef<ReactFlowInstance<Node<StrategyNodeData>> | null>(null)
   const reactFlowWrapper = useRef<HTMLDivElement>(null)
   const {
     strategyName,
@@ -85,9 +89,9 @@ export function StrategyCanvas() {
 
   const onConnect = useCallback(
     (connection: Connection) => {
-      setEdges((currentEdges) => addEdge({ ...connection, animated: true }, currentEdges))
+      setEdges((currentEdges) => addEdge({ ...connection, animated: !reducedMotion }, currentEdges))
     },
-    [setEdges]
+    [setEdges, reducedMotion]
   )
 
   const onDragOver = useCallback((event: React.DragEvent) => {
@@ -105,11 +109,8 @@ export function StrategyCanvas() {
       if (!type || !reactFlowWrapper.current) return
 
       const params = JSON.parse(paramsStr) as Record<string, string | number>
-      const bounds = reactFlowWrapper.current.getBoundingClientRect()
-      const position = {
-        x: event.clientX - bounds.left - 90,
-        y: event.clientY - bounds.top - 40,
-      }
+      const point = flow.current?.screenToFlowPosition({ x: event.clientX, y: event.clientY }) ?? { x: 100, y: 40 }
+      const position = { x: point.x - 100, y: point.y - 40 }
 
       const newNode: Node<StrategyNodeData> = {
         id: `${type}-${nodeId++}`,
@@ -122,6 +123,16 @@ export function StrategyCanvas() {
     },
     [nodes, setNodes]
   )
+
+  const addFromLibrary = (type: string, label: string, params: Record<string, string | number>) => {
+    if (isExecuting || isSaving || !reactFlowWrapper.current) return
+    const bounds = reactFlowWrapper.current.getBoundingClientRect()
+    const center = flow.current?.screenToFlowPosition({ x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 }) ?? { x: 100, y: 40 }
+    const position = { x: center.x - 100, y: center.y - 40 }
+    setNodes(current => [...current.map(node => ({ ...node, selected: false })), { id: `${type}-${nodeId++}`, type, position,
+      selected: true, data: { label, nodeType: type as StrategyNodeData['nodeType'], params } }])
+    setTestStatus(`Added ${label}`)
+  }
 
   const onDragStart = (
     event: React.DragEvent,
@@ -262,7 +273,7 @@ export function StrategyCanvas() {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null
-      if (target && ['INPUT', 'TEXTAREA'].includes(target.tagName)) return
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(target.tagName)) return
       if ((event.key === 'Delete' || event.key === 'Backspace') && selectedNodeIds.length > 0) {
         event.preventDefault()
         handleDeleteSelected()
@@ -274,14 +285,15 @@ export function StrategyCanvas() {
   }, [selectedNodeIds])
 
   return (
-    <div className="flex h-[calc(100vh-8rem)] rounded-xl border border-border overflow-hidden glass">
+    <div className="builder-workspace">
       <SaveStrategyDialog open={saveDialogOpen} name={saveName} busy={isSaving} error={saveError}
         updating={!!savedStrategyId} onOpenChange={setSaveDialogOpen}
         onNameChange={name => { setSaveName(name); setSaveError(null) }}
         onSave={() => void handleSave()} onCloseFocus={() => saveButton.current?.focus()} />
-      <NodePalette onDragStart={onDragStart} />
+      <NodePalette onDragStart={onDragStart} onAdd={addFromLibrary} disabled={isSaving || isExecuting} />
 
       <div className="flex-1 flex flex-col min-w-0">
+        <details className="builder-sources"><summary>Templates & saved strategies <span>Choose a starting point</span></summary>
         <div className="flex flex-wrap items-center gap-3 border-b border-border p-3">
           <label htmlFor="saved-strategy" className="text-sm">My Saved Strategies</label>
           <select id="saved-strategy" value={selectedSavedId} onChange={event => setSelectedSavedId(event.target.value)}
@@ -306,7 +318,8 @@ export function StrategyCanvas() {
           <p className="text-xs text-muted-foreground">Editable starting points. Quantity is in base asset units; defaults are examples.</p>
           {templateId && <p className="w-full text-xs text-muted-foreground">{templates.find(item => item.id === templateId)?.description}</p>}
         </div>
-        <div className="flex items-center justify-between gap-4 p-4 border-b border-border">
+        </details>
+        <div className="builder-toolbar flex items-center justify-between gap-4 p-4 border-b border-border">
           <div className="flex items-center gap-3 min-w-0">
             <Input
               aria-label="Strategy name"
@@ -333,10 +346,11 @@ export function StrategyCanvas() {
               variant="destructive"
               size="sm"
               onClick={handleDeleteSelected}
+              aria-label="Delete selected nodes"
               disabled={!selectedNodeIds.length || isSaving || isExecuting}
             >
               <Trash2 className="h-4 w-4 mr-1" />
-              Delete Selected
+              Delete
             </Button>
             <Button ref={saveButton} size="sm" onClick={openSaveDialog} disabled={isSaving || isExecuting}>
               <Save className="h-4 w-4" />
@@ -357,9 +371,10 @@ export function StrategyCanvas() {
           </div>
         )}
 
-        <div ref={reactFlowWrapper} className={`flex-1 ${isExecuting || isSaving ? 'pointer-events-none' : ''}`}>
+        <div ref={reactFlowWrapper} className={`relative flex-1 min-h-[360px] ${isExecuting || isSaving ? 'pointer-events-none' : ''}`}>
           <ReactFlow
             key={canvasRevision}
+            onInit={instance => { flow.current = instance }}
             nodes={nodes}
             nodesDraggable={!isExecuting && !isSaving}
             nodesConnectable={!isExecuting && !isSaving}
@@ -379,24 +394,27 @@ export function StrategyCanvas() {
             }}
             nodeTypes={nodeTypes}
             fitView
+            minZoom={0.2}
+            fitViewOptions={{ padding: 0.15, minZoom: 0.2, maxZoom: 1 }}
             className="bg-background/50"
-            defaultEdgeOptions={{ animated: true }}
+            defaultEdgeOptions={{ animated: !reducedMotion }}
           >
             <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="rgba(148,163,184,0.1)" />
-            <Controls />
+            <Controls position="top-right" />
             <MiniMap
               nodeColor={(n) => {
                 const colors: Record<string, string> = {
-                  rsi: '#22d3ee',
-                  buy: '#10b981',
-                  sell: '#ef4444',
-                  condition: '#f59e0b',
+                  rsi: 'var(--color-primary)',
+                  buy: 'var(--color-success)',
+                  sell: 'var(--color-destructive)',
+                  condition: 'var(--color-warning)',
                 }
-                return colors[n.type ?? ''] ?? '#6366f1'
+                return colors[n.type ?? ''] ?? '#8aa5ad'
               }}
-              maskColor="rgba(6, 8, 15, 0.8)"
+              maskColor="rgba(16, 20, 22, 0.8)"
             />
           </ReactFlow>
+          <span className="builder-canvas-hint">Pan to explore · Pinch or use +/− to zoom</span>
         </div>
       </div>
     </div>

@@ -14,18 +14,18 @@ import { useStrategyStore, type StrategyNodeData } from '@/store/useStrategyStor
 import { parameterField, parameterError, visibleParameters } from '../parameters'
 
 const nodeStyles: Record<string, { icon: React.ElementType; color: string; bg: string }> = {
-  rsi: { icon: Activity, color: 'text-cyan-400', bg: 'from-cyan-500/20 to-cyan-500/5 border-cyan-500/30' },
-  macd: { icon: TrendingUp, color: 'text-blue-400', bg: 'from-blue-500/20 to-blue-500/5 border-blue-500/30' },
-  movingAverage: { icon: TrendingUp, color: 'text-indigo-400', bg: 'from-indigo-500/20 to-indigo-500/5 border-indigo-500/30' },
-  buy: { icon: ArrowUpCircle, color: 'text-emerald-400', bg: 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/30' },
-  sell: { icon: ArrowDownCircle, color: 'text-red-400', bg: 'from-red-500/20 to-red-500/5 border-red-500/30' },
-  sentiment: { icon: Brain, color: 'text-purple-400', bg: 'from-purple-500/20 to-purple-500/5 border-purple-500/30' },
-  condition: { icon: GitBranch, color: 'text-amber-400', bg: 'from-amber-500/20 to-amber-500/5 border-amber-500/30' },
-  stopLoss: { icon: ShieldAlert, color: 'text-orange-400', bg: 'from-orange-500/20 to-orange-500/5 border-orange-500/30' },
-  takeProfit: { icon: Target, color: 'text-teal-400', bg: 'from-teal-500/20 to-teal-500/5 border-teal-500/30' },
-  openLong: { icon: ArrowUpCircle, color: 'text-emerald-400', bg: 'from-emerald-500/20 to-emerald-500/5 border-emerald-500/30' },
-  openShort: { icon: ArrowDownCircle, color: 'text-red-400', bg: 'from-red-500/20 to-red-500/5 border-red-500/30' },
-  closePosition: { icon: ShieldAlert, color: 'text-amber-400', bg: 'from-amber-500/20 to-amber-500/5 border-amber-500/30' },
+  rsi: { icon: Activity, color: 'text-primary', bg: 'border-border' },
+  macd: { icon: TrendingUp, color: 'text-primary', bg: 'border-border' },
+  movingAverage: { icon: TrendingUp, color: 'text-primary', bg: 'border-border' },
+  buy: { icon: ArrowUpCircle, color: 'text-success', bg: 'border-border' },
+  sell: { icon: ArrowDownCircle, color: 'text-destructive', bg: 'border-border' },
+  sentiment: { icon: Brain, color: 'text-primary', bg: 'border-border' },
+  condition: { icon: GitBranch, color: 'text-warning', bg: 'border-border' },
+  stopLoss: { icon: ShieldAlert, color: 'text-warning', bg: 'border-border' },
+  takeProfit: { icon: Target, color: 'text-primary', bg: 'border-border' },
+  openLong: { icon: ArrowUpCircle, color: 'text-success', bg: 'border-border' },
+  openShort: { icon: ArrowDownCircle, color: 'text-destructive', bg: 'border-border' },
+  closePosition: { icon: ShieldAlert, color: 'text-warning', bg: 'border-border' },
 }
 
 function BaseNode({ id, data, selected }: NodeProps<Node<StrategyNodeData>>) {
@@ -49,9 +49,9 @@ function BaseNode({ id, data, selected }: NodeProps<Node<StrategyNodeData>>) {
   return (
     <div
       className={cn(
-        'min-w-[180px] rounded-xl border bg-gradient-to-br backdrop-blur-sm transition-shadow relative',
+        'min-w-[200px] rounded-lg border bg-card transition-shadow relative',
         style.bg,
-        selected && 'ring-2 ring-primary shadow-[0_0_20px_rgba(34,211,238,0.2)]'
+        selected && 'ring-1 ring-primary'
       )}
     >
       {data.nodeType === 'condition' && String(data.params.operator).startsWith('crosses_') ? <>
@@ -75,7 +75,7 @@ function BaseNode({ id, data, selected }: NodeProps<Node<StrategyNodeData>>) {
             event.stopPropagation()
             removeNode(id)
           }}
-          className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-red-500/50 bg-red-500/20 text-[10px] font-bold text-red-200 hover:bg-red-500/30"
+          className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full border border-red-500/50 bg-red-500/20 text-[10px] font-bold text-red-200 hover:bg-red-500/30"
           aria-label="Delete node"
         >
           ×
@@ -92,7 +92,7 @@ function BaseNode({ id, data, selected }: NodeProps<Node<StrategyNodeData>>) {
             const field = parameterField(data.nodeType, key)
             const error = parameterError({ ...data, params: visibleParameters(data) }, key)
             const inputId = `${id}-${key}`
-            const className = 'nodrag nopan ml-auto w-24 rounded border border-white/10 bg-background/60 px-1.5 py-0.5 text-right font-mono text-foreground outline-none focus:border-cyan-400'
+            const className = 'nodrag nopan ml-auto w-24 rounded border border-white/10 bg-background/60 px-1.5 py-1.5 text-right font-mono text-foreground focus:border-primary'
 
             return (
               <div key={key} className="text-[11px]">

@@ -13,6 +13,8 @@ import { SettingsPage } from '@/pages/SettingsPage'
 import { useEffect, useState } from 'react'
 import { api } from '@/lib/api'
 import { useAppStore } from '@/store/useAppStore'
+import { Brand } from '@/components/common/Brand'
+import { Button } from '@/components/ui/button'
 import { VerifyEmailPage } from '@/pages/auth/VerifyEmailPage'
 
 function ProtectedLayout() {
@@ -26,8 +28,8 @@ function ProtectedLayout() {
     }).catch(error => { if (active) setState(error.status === 401 ? 'signed-out' : 'error') })
     return () => { active = false }
   }, [])
-  if (state === 'loading') return <p role="status" className="p-6">Checking your session…</p>
-  if (state === 'error') return <div className="p-6" role="alert">Unable to check your session. <button onClick={() => window.location.reload()}>Retry</button></div>
+  if (state === 'loading') return <div className="session-state" role="status"><Brand /><div className="session-loader" /><p>Opening your workspace…</p></div>
+  if (state === 'error') return <div className="session-state"><Brand /><h1>Let’s reconnect.</h1><p role="alert">Unable to check your session.</p><Button variant="outline" onClick={() => window.location.reload()}>Try again</Button></div>
   return state === 'ready' ? <MainLayout /> : <Navigate to="/login" replace />
 }
 

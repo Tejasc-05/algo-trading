@@ -1,246 +1,60 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import {
-  ArrowRight,
-  BarChart3,
-  Bot,
-  Brain,
-  GitBranch,
-  Play,
-  Shield,
-  Sparkles,
-  Workflow,
-  Zap,
-} from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Activity, Check, GitBranch, ShieldCheck, Workflow } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
+import { Brand } from '@/components/common/Brand'
 
-const features = [
-  {
-    icon: Workflow,
-    title: 'Visual Strategy Builder',
-    description: 'Drag-and-drop nodes to create complex trading algorithms without writing a single line of code.',
-  },
-  {
-    icon: Brain,
-    title: 'AI Sentiment Analysis',
-    description: 'Real-time news and social sentiment powered by machine learning models trained on market data.',
-  },
-  {
-    icon: Shield,
-    title: 'Paper Trading First',
-    description: 'Test strategies with virtual funds before risking real capital. Full simulation environment.',
-  },
-  {
-    icon: Zap,
-    title: 'One-Click Live Deploy',
-    description: 'Connect exchanges via API and deploy your proven strategies to live markets instantly.',
-  },
-  {
-    icon: BarChart3,
-    title: 'Advanced Analytics',
-    description: 'Sharpe ratio, drawdown analysis, win rate, and equity curves — institutional-grade metrics.',
-  },
-  {
-    icon: GitBranch,
-    title: 'Conditional Logic',
-    description: 'Build sophisticated if/then rules with RSI, MACD, moving averages, and custom conditions.',
-  },
-]
-
-const workflowSteps = [
-  { step: '01', title: 'Design', desc: 'Drag nodes onto canvas' },
-  { step: '02', title: 'Configure', desc: 'Set parameters & conditions' },
-  { step: '03', title: 'Backtest', desc: 'Run on historical data' },
-  { step: '04', title: 'Deploy', desc: 'Go live with one click' },
-]
+const examples = {
+  Momentum: { indicator: 'RSI · 14 periods', condition: 'RSI crosses below 30', action: 'Buy · 0.01 BTC', protection: 'Stop loss · 2%', detail: 'Look for an oversold entry with a defined exit.' },
+  Trend: { indicator: 'Moving average · 50', condition: 'Price crosses above MA', action: 'Buy · 0.01 BTC', protection: 'Stop loss · 3%', detail: 'Follow a price breakout above its moving average.' },
+  Sentiment: { indicator: 'News sentiment', condition: 'Sentiment above 0.6', action: 'Buy · 0.01 BTC', protection: 'Stop loss · 2%', detail: 'Explore a news signal with a fixed risk boundary.' },
+}
+export function SignalSpecimen({ compact = false }: { compact?: boolean }) {
+  const [selected, setSelected] = useState<keyof typeof examples>('Momentum')
+  const example = examples[selected]
+  return <div className={`signal-specimen ${compact ? 'compact' : ''}`}>
+    <div className="specimen-bar"><span className="flex items-center gap-2"><Workflow size={14} /> STRATEGY CANVAS</span><span className="specimen-label">ILLUSTRATIVE EXAMPLE</span></div>
+    <div className="specimen-tabs" role="tablist" aria-label="Example strategy">{(Object.keys(examples) as (keyof typeof examples)[]).map((name, index, all) => <button key={name} id={`example-${name}-${compact}`} role="tab" aria-selected={selected === name} aria-controls={`example-panel-${compact}`} tabIndex={selected === name ? 0 : -1} onClick={() => setSelected(name)} onKeyDown={event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); const next = all[(index + (event.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length]; setSelected(next); document.getElementById(`example-${next}-${compact}`)?.focus() }
+    }}>{name}</button>)}</div>
+    <div role="tabpanel" id={`example-panel-${compact}`} aria-labelledby={`example-${selected}-${compact}`} className="specimen-canvas" tabIndex={0}>
+      <div className="specimen-axis">01 <span>SIGNAL → DECISION → EXECUTION</span></div>
+      <div className="specimen-node node-indicator"><div className="specimen-node-meta"><Activity size={16} /><span>INDICATOR</span><span className="node-port" /></div><strong>{example.indicator}</strong><div className="tiny-wave"><svg viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 12 25 23 31 37 18 48 22 58 10 70 20 84 18 95 30 109 20 119 25 132 12 144 22 157 10 169 15 181 32 194 29 204 38 216 25 230 30 243 17 260 21" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></div></div>
+      <div className="flow-connector connector-one"><span /></div>
+      <div className="specimen-node node-condition"><div className="specimen-node-meta"><GitBranch size={16} /><span>CONDITION</span></div><strong>{example.condition}</strong><div className="condition-footer"><span>When true</span><Check size={13} /></div></div>
+      <div className="flow-connector connector-two"><span /></div>
+      <div className="specimen-node node-action"><div className="specimen-node-meta"><ArrowUpRight size={16} /><span>ACTION</span><span className="node-port" /></div><strong>{example.action}</strong><small>Market order · example quantity</small></div>
+      <div className="specimen-node node-risk"><ShieldCheck size={17} /><span>{example.protection}</span></div>
+    </div>
+    <div className="specimen-footer"><span><span className="status-dot" />{example.detail}</span><span>NO ORDERS PLACED</span></div>
+  </div>
+}
 
 export function LandingPage() {
-  return (
-    <div className="min-h-screen">
-      <nav className="fixed top-0 left-0 right-0 z-50 glass-strong border-b border-border">
-        <div className="max-w-7xl mx-auto flex items-center justify-between h-16 px-6">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-purple-600">
-              <Bot className="h-5 w-5 text-white" />
-            </div>
-            <span className="text-xl font-bold">AlgoFlow</span>
-          </Link>
-          <div className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-            <a href="#features" className="hover:text-foreground transition-colors">Features</a>
-            <a href="#workflow" className="hover:text-foreground transition-colors">How it Works</a>
-            <a href="#pricing" className="hover:text-foreground transition-colors">Pricing</a>
-          </div>
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" asChild>
-              <Link to="/login">Log in</Link>
-            </Button>
-            <Button variant="gradient" asChild>
-              <Link to="/signup">Get Started</Link>
-            </Button>
-          </div>
-        </div>
-      </nav>
-
-      <section className="relative pt-32 pb-20 px-6 overflow-hidden">
-        <div className="absolute inset-0 grid-pattern" />
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-cyan-500/10 via-purple-500/5 to-transparent rounded-full blur-3xl" />
-
-        <div className="max-w-5xl mx-auto text-center relative">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <Badge variant="default" className="mb-6">
-              <Sparkles className="h-3 w-3 mr-1" />
-              No-Code AI Trading Platform
-            </Badge>
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-[1.1]">
-              Build Algorithmic
-              <br />
-              <span className="gradient-text">Trading Strategies</span>
-              <br />
-              Visually
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-              Design, backtest, and deploy AI-powered trading bots with drag-and-drop blocks.
-              No coding required. Professional-grade tools for everyone.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button variant="gradient" size="lg" asChild>
-                <Link to="/signup">
-                  Start Building Free
-                  <ArrowRight className="h-5 w-5" />
-                </Link>
-              </Button>
-              <Button variant="outline" size="lg" asChild>
-                <Link to="/dashboard">
-                  <Play className="h-5 w-5" />
-                  View Demo
-                </Link>
-              </Button>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-16 relative"
-          >
-            <div className="glass rounded-2xl p-1 glow-cyan">
-              <div className="rounded-xl bg-card/80 overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
-                  <div className="flex gap-1.5">
-                    <div className="h-3 w-3 rounded-full bg-red-500/60" />
-                    <div className="h-3 w-3 rounded-full bg-yellow-500/60" />
-                    <div className="h-3 w-3 rounded-full bg-green-500/60" />
-                  </div>
-                  <span className="text-xs text-muted-foreground ml-2">Strategy Builder — RSI Momentum</span>
-                </div>
-                <div className="p-8 min-h-[300px] relative grid-pattern">
-                  <div className="flex items-center justify-center gap-8 flex-wrap">
-                    {['RSI (14)', 'Condition < 30', 'Buy 0.1 BTC', 'Stop Loss 2%'].map((node, i) => (
-                      <motion.div
-                        key={node}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.5 + i * 0.15 }}
-                        className="glass rounded-xl px-5 py-3 text-sm font-medium border border-primary/20"
-                      >
-                        {node}
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+  return <div className="landing-page">
+    <nav className="landing-nav"><Link to="/" aria-label="AlgoFlow home"><Brand /></Link><div className="landing-nav-links"><a href="#platform">Platform</a><a href="#workflow">The workflow</a><a href="#start">Get started</a></div><div className="flex gap-2 items-center"><Button asChild variant="ghost"><Link to="/login">Log in</Link></Button><Button asChild className="landing-nav-cta"><Link to="/signup">Open workspace <ArrowUpRight size={14} /></Link></Button></div></nav>
+    <main>
+      <section className="landing-hero">
+        <motion.div className="hero-copy" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .4 }}>
+          <p className="eyebrow"><span className="status-dot" /> THE VISUAL TRADING WORKSPACE</p>
+          <h1>Your edge.<br /><span>In motion.</span></h1>
+          <p className="hero-description">Turn market ideas into trading strategies.<br className="hidden sm:block" /> Build visually, test with virtual funds, and see<br className="hidden xl:block" /> every decision in the flow.</p>
+          <div className="hero-actions"><Button asChild size="lg"><Link to="/signup">Build your first strategy <ArrowUpRight /></Link></Button><a href="#platform" className="hero-secondary">Explore the platform <ArrowDown size={14} /></a></div>
+          <div className="hero-assurance"><ShieldCheck size={15} /><span>Start in paper mode. Keep real capital out of the experiment.</span></div>
+        </motion.div>
+        <motion.div className="hero-product" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45, delay: .08 }}><div className="product-orbit" /><SignalSpecimen /><div className="product-coordinate"><span>IDEA → ALGORITHM</span><span>DESIGNED BY YOU.</span></div></motion.div>
       </section>
-
-      <section id="features" className="py-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Everything you need to <span className="gradient-text">trade smarter</span>
-            </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              Professional-grade tools wrapped in an intuitive no-code interface.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature, i) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="glass rounded-xl p-6 hover:border-primary/20 transition-all group"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary mb-4 group-hover:bg-primary/20 transition-colors">
-                  <feature.icon className="h-6 w-6" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
-                <p className="text-sm text-muted-foreground">{feature.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+      <div className="capability-strip"><span>ONE CONNECTED WORKSPACE</span><p><Workflow size={15} /> Visual logic</p><p><Activity size={15} /> Paper execution</p><p><GitBranch size={15} /> News signals</p><p><ShieldCheck size={15} /> Risk visibility</p></div>
+      <section id="platform" className="platform-section">
+        <div className="section-heading"><div><p className="eyebrow">01 / THE PLATFORM</p><h2>A clear line from<br />idea to execution.</h2></div><p>Build the logic. Understand the behaviour.<br />Make the next move with context.</p></div>
+        <div className="platform-feature feature-builder"><div className="feature-copy"><span className="feature-number">01 — COMPOSE</span><h3>Think in signals.<br />Build in blocks.</h3><p>Connect indicators, conditions, actions and risk controls on a visual canvas. Start with an editable template or make the logic your own.</p><Link to="/strategy-builder" className="text-link">Explore the builder <ArrowUpRight size={16} /></Link></div><div className="feature-visual"><div className="mini-editor-header"><Workflow size={14} /><span>RSI entry · example logic</span><span>EDITABLE</span></div><div className="logic-preview"><div><Activity size={17} /><strong>RSI indicator</strong><span>Period 14 · close price</span></div><ArrowRight size={18} /><div><GitBranch size={17} /><strong>Entry condition</strong><span>Crosses below 30</span></div><ArrowRight size={18} /><div><ArrowUpRight size={17} /><strong>Buy action</strong><span>0.01 BTC · example</span></div></div><div className="mini-editor-footer"><span>Indicators</span><span>Logic</span><span>Actions</span><span>Risk controls</span></div></div></div>
+        <div className="platform-feature feature-test"><div className="performance-preview"><div className="flex justify-between items-center"><span className="data-caption">PAPER ENVIRONMENT</span><span className="outline-label">VIRTUAL FUNDS</span></div><div className="practice-title"><ShieldCheck size={36} /><span>Room to<br /><strong>test your thinking.</strong></span></div><div className="practice-rows"><span>Spot & futures simulation <Check size={15} /></span><span>Configurable fees & slippage <Check size={15} /></span><span>Positions, P&L & equity history <Check size={15} /></span></div></div><div className="feature-copy"><span className="feature-number">02 — VALIDATE</span><h3>Conviction starts<br />with a test.</h3><p>Run saved strategies with virtual funds. Inspect fills, fees and open positions before making decisions about real capital.</p><Link to="/paper-trading" className="text-link">See paper trading <ArrowUpRight size={16} /></Link></div></div>
+        <div className="intelligence-section"><div><span className="feature-number">03 — UNDERSTAND</span><h3>The signal.<br />And the bigger picture.</h3><p>Explore FinBERT news analysis alongside your portfolio's returns and risk metrics.</p></div><div className="intelligence-links"><Link to="/sentiment"><span className="intel-icon"><Activity size={21} /></span><div><strong>Read the market context</strong><p>Financial headlines, sentiment and source confidence</p></div><ArrowUpRight size={20} /></Link><Link to="/portfolio"><span className="intel-icon"><GitBranch size={21} /></span><div><strong>Know your performance</strong><p>Realized equity and paper risk metrics</p></div><ArrowUpRight size={20} /></Link></div></div>
       </section>
-
-      <section id="workflow" className="py-24 px-6 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/5 to-transparent" />
-        <div className="max-w-5xl mx-auto relative">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">From idea to live bot in minutes</h2>
-            <p className="text-muted-foreground">Four simple steps to algorithmic trading success.</p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {workflowSteps.map((step, i) => (
-              <motion.div
-                key={step.step}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
-                className="text-center"
-              >
-                <div className="text-4xl font-bold gradient-text mb-3">{step.step}</div>
-                <h3 className="font-semibold mb-1">{step.title}</h3>
-                <p className="text-sm text-muted-foreground">{step.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 px-6">
-        <div className="max-w-4xl mx-auto text-center glass rounded-2xl p-12 glow-purple relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5" />
-          <div className="relative">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to automate your trading?</h2>
-            <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
-              Join thousands of traders building smarter strategies with AlgoFlow.
-              Start free, upgrade when you're ready.
-            </p>
-            <Button variant="gradient" size="lg" asChild>
-              <Link to="/signup">
-                Create Free Account
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <footer className="border-t border-border py-8 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <Bot className="h-5 w-5 text-primary" />
-            <span className="font-semibold">AlgoFlow</span>
-          </div>
-          <p className="text-sm text-muted-foreground">© 2026 AlgoFlow. All rights reserved.</p>
-        </div>
-      </footer>
-    </div>
-  )
+      <section id="workflow" className="workflow-section"><p className="eyebrow">02 / YOUR WORKFLOW</p><div className="section-heading"><h2>Stay in the flow.</h2><p>Every stage has a place.<br />Every decision stays yours.</p></div><div className="workflow-steps">{[{ title: 'Design the logic', desc: 'Connect a signal to a condition, then define the action.' },{ title: 'Save & test', desc: 'Inspect strategy signals and refine your parameters.' },{ title: 'Practice with paper', desc: 'Run a saved version in a virtual trading account.' },{ title: 'Review & refine', desc: 'Learn from performance, fees and risk exposure.' }].map((step, i) => <div key={step.title}><span>0{i+1}</span><h3>{step.title}</h3><p>{step.desc}</p></div>)}</div><p className="workflow-footnote">Production order execution is currently disabled. Exchange connections and the futures demo have their own setup and safeguards.</p></section>
+      <section id="start" className="landing-cta"><div><p className="eyebrow">YOUR NEXT IDEA STARTS HERE</p><h2>Give your strategy<br />a structure.</h2></div><div><p>Open your workspace.<br />Build your first flow with virtual funds.</p><Button asChild size="lg"><Link to="/signup">Create your account <ArrowUpRight /></Link></Button></div></section>
+    </main>
+    <footer className="landing-footer"><Link to="/" aria-label="AlgoFlow home"><Brand /></Link><p>Built for a more deliberate trade.</p><span>© 2026 AlgoFlow</span></footer>
+  </div>
 }

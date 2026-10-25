@@ -70,21 +70,25 @@ export function LoginPage() {
 export function SignupPage() {
   const navigate = useNavigate()
   const setUser = useAppStore((s) => s.setUser)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const pending = useRef(false)
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (pending.current) return
+    pending.current = true; setBusy(true); setError('')
     try {
       const res = await api.auth.register(email, password, fullName)
       useStrategyStore.getState().reset()
       setUser({ name: res.user.full_name || res.user.name || '', email: res.user.email })
       navigate('/dashboard')
     } catch (error) {
-      console.error('Signup error:', error)
-      alert('Signup failed. Please try again.')
-    }
+      setError(error instanceof Error ? error.message : 'Unable to create your account. Please try again.')
+    } finally { pending.current = false; setBusy(false) }
   }
 
   return (
@@ -97,7 +101,7 @@ export function SignupPage() {
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div className="space-y-2">
             <Label htmlFor="name">Full Name</Label>
-            <Input id="name" placeholder="Alex Chen" value={fullName} onChange={e => setFullName(e.target.value)} />
+            <Input id="name" autoComplete="name" placeholder="Your full name" value={fullName} onChange={e => setFullName(e.target.value)} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
@@ -107,8 +111,9 @@ export function SignupPage() {
             <Label htmlFor="password">Password</Label>
             <Input id="password" type="password" required minLength={8} autoComplete="new-password" placeholder="Min. 8 characters" value={password} onChange={e => setPassword(e.target.value)} />
           </div>
-          <Button variant="gradient" className="w-full" type="submit">
-            Create Account
+          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+          <Button variant="gradient" className="w-full" type="submit" disabled={busy}>
+            {busy ? 'Creating account…' : 'Create Account'}
           </Button>
         </form>
 

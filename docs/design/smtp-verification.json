@@ -1,0 +1,13 @@
+{
+  "verified_on": "2026-10-25",
+  "provider": "Brevo",
+  "smtp_host": "smtp-relay.brevo.com",
+  "port": 465,
+  "tls_certificate_verified": true,
+  "authentication_succeeded": true,
+  "smtp_status": 235,
+  "test_email_sent": false,
+  "inbox_delivery_verified": false,
+  "reset_link_origin": "http://localhost:5173",
+  "credentials_location": "ignored backend/.env"
+}

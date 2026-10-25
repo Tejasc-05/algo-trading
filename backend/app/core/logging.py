@@ -38,9 +38,9 @@ def configure_logging(debug: bool = False) -> None:
     handler.setFormatter(JsonFormatter())
     root.addHandler(handler)
 
-    # Quiet noisy third-party loggers unless debugging.
-    for noisy in ("uvicorn.access", "sqlalchemy.engine"):
-        logging.getLogger(noisy).setLevel(logging.DEBUG if debug else logging.WARNING)
+    logging.getLogger("uvicorn.access").setLevel(logging.DEBUG if debug else logging.WARNING)
+    # SQL DEBUG logs include result rows even when SQL parameters are hidden.
+    logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
     # Signed exchange GET requests include signatures in query strings.
     for noisy in ("httpx", "httpcore"):
         logging.getLogger(noisy).setLevel(logging.WARNING)

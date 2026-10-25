@@ -1,0 +1,314 @@
+{
+  "fixtureNotice": "Isolated browser fixtures; no production service or credentials used.",
+  "report": [
+    {
+      "path": "/",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/login",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/signup",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/forgot-password",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/reset-password",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/verify-email",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/dashboard",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/strategy-builder",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/paper-trading",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/live-trading",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/sentiment",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/portfolio",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/settings",
+      "width": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/login",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/signup",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/forgot-password",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/reset-password",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/verify-email",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/dashboard",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/strategy-builder",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/paper-trading",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/live-trading",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/sentiment",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/portfolio",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/settings",
+      "width": 768,
+      "scroll": 768,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/login",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/signup",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/forgot-password",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/reset-password",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/verify-email",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/dashboard",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/strategy-builder",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/paper-trading",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/live-trading",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/sentiment",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/portfolio",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    },
+    {
+      "path": "/settings",
+      "width": 390,
+      "scroll": 390,
+      "h1": 1,
+      "violations": []
+    }
+  ],
+  "checks": [
+    "Example strategy tabs support keyboard and update content",
+    "Equity chart renders its data and axes",
+    "Sidebar collapses and returns without losing navigation",
+    "Notification dialog traps focus, closes on Escape and restores focus",
+    "Global search keyboard navigation opens settings",
+    "Settings tabs and security fields are accessible",
+    "Builder supports node insertion, editing and selection deletion",
+    "Builder drag insertion preserves editable canvas nodes",
+    "Builder connects node handles and removes edges with deleted nodes",
+    "Builder template picker, save success and focused error feedback",
+    "Builder test output remains functional",
+    "Paper form switches spot/futures assumptions",
+    "Paper account pause and resume preserve account monitoring",
+    "Sentiment asset, refresh and optional review panel remain functional",
+    "Live execution and demo controls stay gated",
+    "Authentication errors and password recovery success render inline",
+    "Dashboard empty and error states preserve layout and next actions",
+    "Mobile More menu exposes all routes, closes and restores page scroll",
+    "Mobile canvas zoom controls are reachable and touch-sized",
+    "Reduced motion removes route and flow animation",
+    "Representative chart and navigation motion sampled for frame stalls",
+    "Landscape mobile menu stays within viewport and scrolls"
+  ],
+  "performanceSample": {
+    "frames": 120,
+    "over50ms": 0,
+    "p95ms": 16.700000000000273,
+    "maxMs": 16.799999999999955
+  },
+  "expectedDiagnostics": [
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled"
+  ],
+  "errors": []
+}

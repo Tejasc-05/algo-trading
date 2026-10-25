@@ -1,3 +1,5 @@
+import { PageIntro } from '@/components/common/PageIntro'
+import { ShieldCheck } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { Bot, CheckCircle2, Key, Link2, Pause, Play, XCircle, Zap } from 'lucide-react'
 import { StatCard } from '@/components/common/StatCard'
@@ -29,27 +31,17 @@ export function LiveTradingPage() {
   const [verification, setVerification] = useState<Record<string, string>>({})
   const [verifying, setVerifying] = useState<string | null>(null)
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold">Live Trading</h2>
-          <p className="text-sm text-muted-foreground">
-            Save exchange connections. Real order execution is not available yet.
-          </p>
-        </div>
-        <Button variant="gradient" disabled title="Live execution is disabled">
-          <Zap className="h-4 w-4" />
-          Deploy New Bot
-        </Button>
-      </div>
+    <div className="space-y-6 live-screen">
+      <PageIntro eyebrow="EXECUTION / EXCHANGE WORKSPACE" title="Connected. With control." description="Manage exchange credentials, check readiness and explore the futures demo."><Button variant="outline" disabled title="Live execution is disabled"><Zap className="h-4 w-4" /> Production disabled</Button></PageIntro>
+      <div className="mode-banner production"><ShieldCheck size={18} className="shrink-0" /><span><strong>Production orders disabled</strong> · Saved credentials do not activate live trading. Futures demo uses a separate exchange demo environment.</span></div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <StatCard title="Active Strategies" value="0" change="Live execution disabled" changeType="neutral" icon={<Bot className="h-5 w-5" />} />
-        <StatCard title="Connected Exchanges" value={String(exchangeConnections.length)} change="Saved connections" changeType="neutral" icon={<Link2 className="h-5 w-5" />} delay={0.1} />
-        <StatCard title="Live P&L Today" value="—" change="Live execution disabled" changeType="positive" icon={<Zap className="h-5 w-5" />} delay={0.2} />
+        <StatCard title="Connected Exchanges" value={connections.data ? String(exchangeConnections.length) : '—'} change="Saved connections" changeType="neutral" icon={<Link2 className="h-5 w-5" />} delay={0.1} />
+        <StatCard title="Live P&L Today" value="—" change="Live execution disabled" changeType="neutral" icon={<Zap className="h-5 w-5" />} delay={0.2} />
       </div>
 
-      <Card>
+      <div className="live-setup-grid"><Card className="live-readiness">
         <CardHeader><CardTitle className="text-base">Live trading readiness</CardTitle></CardHeader>
         <CardContent className="space-y-3">
           <p className="text-sm">Production orders are disabled while release requirements are completed. Account verification only reads Binance data.</p>
@@ -63,7 +55,7 @@ export function LiveTradingPage() {
         </CardContent>
       </Card>
 
-      <FuturesDemoPanel />
+      <FuturesDemoPanel /></div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
@@ -138,7 +130,7 @@ export function LiveTradingPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Exchange Connections</CardTitle>
+            <CardTitle className="text-base">Connections</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {connections.error && <p role="alert" className="text-destructive text-sm">{connections.error}</p>}
@@ -150,7 +142,10 @@ export function LiveTradingPage() {
                     {exchange.logo}
                   </div>
                   <div>
-                    <p className="text-sm font-medium">{exchange.name}</p>
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-medium">{exchange.name}</p>
+                      <Badge variant="outline">{exchange.isTestnet ? 'Demo' : 'Production'}</Badge>
+                    </div>
                     <div className="flex items-center gap-1 mt-0.5">
                       {exchange.connected ? (
                         <CheckCircle2 className="h-3 w-3 text-success" />
@@ -169,7 +164,7 @@ export function LiveTradingPage() {
                       catch (error) { setVerification(value => ({ ...value, [exchange.id]: error instanceof Error ? error.message : 'Verification failed.' })) }
                       finally { setVerifying(null) }
                     }}>{verifying === exchange.id ? 'Checking…' : 'Verify account (read only)'}</Button>}
-                  <Switch checked={exchange.connected} disabled />
+                  <Switch checked={exchange.connected} disabled aria-label={`${exchange.name} connection enabled`} />
                   {verification[exchange.id] && <p role="status" className="text-xs max-w-xs">{verification[exchange.id]}</p>}
                 </div>
               </div>
@@ -181,7 +176,7 @@ export function LiveTradingPage() {
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               <Key className="h-4 w-4" />
-              Add Exchange API Key
+              Add Connection
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -199,24 +194,24 @@ export function LiveTradingPage() {
                 <Label htmlFor="connection-environment">Environment</Label>
                 <select id="connection-environment" className="w-full rounded-md border border-border bg-background p-2 text-sm"
                   value={environment} onChange={e => setEnvironment(e.target.value)} disabled={connecting}>
-                  <option value="sandbox">Sandbox / demo</option>
-                  <option value="production">Binance production — verification only</option>
+                  <option value="sandbox">Demo</option>
+                  <option value="production">Production (verification only)</option>
                 </select>
                 {environment === 'production' && <p className="text-xs text-muted-foreground">Requires verified email and recent authenticator confirmation. Use a dedicated Binance futures key with IP restrictions; disable withdrawals and transfers.</p>}
               </div>
               <div className="space-y-2">
-                <Label>Exchange</Label>
-                <Input name="exchange_name" required placeholder="CCXT exchange id, e.g. binanceusdm" />
+                <Label htmlFor="exchange-id">Exchange</Label>
+                <Input id="exchange-id" name="exchange_name" required placeholder="CCXT exchange id, e.g. binanceusdm" />
               </div>
               <div className="space-y-2">
-                <Label>API Key</Label>
-                <Input name="api_key" required type="password" placeholder="Enter API key" />
+                <Label htmlFor="exchange-api-key">API Key</Label>
+                <Input id="exchange-api-key" name="api_key" required type="password" placeholder="Enter API key" />
               </div>
               <div className="space-y-2">
-                <Label>API Secret</Label>
-                <Input name="api_secret" required type="password" placeholder="Enter API secret" />
+                <Label htmlFor="exchange-api-secret">API Secret</Label>
+                <Input id="exchange-api-secret" name="api_secret" required type="password" placeholder="Enter API secret" />
               </div>
-              <Button variant="gradient" className="w-full" disabled={connecting}>{connecting ? "Saving…" : environment === 'sandbox' ? "Save Sandbox Connection" : "Save Production Credentials for Verification"}</Button>
+              <Button variant="gradient" className="w-full" disabled={connecting}>{connecting ? "Saving…" : "Save Connection"}</Button>
               {connectError && <p role="alert" className="text-destructive text-sm">{connectError}</p>}
               <p className="text-[11px] text-muted-foreground text-center">
                 API credentials are encrypted at rest. Saving credentials does not enable live trading.

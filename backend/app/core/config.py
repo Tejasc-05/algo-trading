@@ -49,6 +49,8 @@ class Settings(BaseSettings):
 
     # Live trading kill switch (Phase 10)
     enable_live_trading: bool = False
+    live_operator_caps: str | None = None
+    live_recovery_read_budget: int = Field(default=600, ge=100, le=1200)
 
     @model_validator(mode='after')
     def production_configuration(self):

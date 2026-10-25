@@ -16,7 +16,10 @@ os.environ["JWT_SECRET"] = "test-only-signing-secret-with-at-least-32-bytes"
 os.environ.setdefault("ENCRYPTION_KEY", Fernet.generate_key().decode())
 os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
 os.environ.setdefault("DEBUG", "false")
-os.environ.setdefault("SENTIMENT_NEWS_PROVIDER", "newsapi")
+# Keep unit tests offline even when Docker supplies a configured RSS/model stack.
+os.environ["SENTIMENT_NEWS_PROVIDER"] = "newsapi"
+os.environ["NEWSAPI_API_KEY"] = ""
+os.environ["HF_TOKEN"] = ""
 os.environ.setdefault("CORS_ORIGINS", "http://localhost:5173")
 
 from collections.abc import AsyncGenerator  # noqa: E402

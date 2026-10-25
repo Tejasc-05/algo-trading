@@ -100,3 +100,10 @@ After applying migrations, rebuild/restart the API and futures demo worker so bo
 can write/read snapshots. Avoid interrupting an active processing lease; if a
 worker crashes mid-tick, the existing lease expiry/reconciliation rules still apply.
 No additional API credentials are needed. Production execution stays disabled.
+
+
+## Exchange-expired protection cleanup
+
+After a position closes, Binance may expire its closePosition protective orders automatically. Cleanup queries each protective order before cancellation and confirms terminal status afterward. A -2011/-2013 cancellation response alone is insufficient; a matching client ID and queried terminal status are required before reporting cleanup complete.
+
+The authorized actual-exchange test and its limits are recorded in [DEMO_ACCEPTANCE_2026-10-23.md](DEMO_ACCEPTANCE_2026-10-23.md). Production execution remains disabled.
