@@ -29,14 +29,14 @@ export function PortfolioPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           title="Win Rate"
-          value={stats?.win_rate != null ? `${stats.win_rate}%` : '—'}
+          value={stats?.win_rate != null ? `${stats.win_rate.toFixed(2)}%` : '—'}
           change={stats?.win_rate != null ? 'Based on your trades' : 'No data yet'}
           changeType="neutral"
           icon={<Percent className="h-5 w-5" />}
         />
         <StatCard
           title="Sharpe Ratio"
-          value={stats?.sharpe_ratio != null ? String(stats.sharpe_ratio) : '—'}
+          value={stats?.sharpe_ratio != null ? stats.sharpe_ratio.toFixed(2) : '—'}
           change={stats?.sharpe_ratio == null ? 'Not reported' : 'Risk-adjusted return'}
           changeType={stats?.sharpe_ratio == null ? 'neutral' : stats.sharpe_ratio >= 0 ? 'positive' : 'negative'}
           icon={<Award className="h-5 w-5" />}
@@ -44,7 +44,7 @@ export function PortfolioPage() {
         />
         <StatCard
           title="Max Drawdown"
-          value={stats?.max_drawdown != null ? `${stats.max_drawdown}%` : '—'}
+          value={stats?.max_drawdown != null ? `${stats.max_drawdown.toFixed(2)}%` : '—'}
           change={stats?.max_drawdown != null ? 'Historical peak-to-trough' : 'No data yet'}
           changeType="neutral"
           icon={<TrendingDown className="h-5 w-5" />}
@@ -52,7 +52,7 @@ export function PortfolioPage() {
         />
         <StatCard
           title="Total Return"
-          value={stats?.total_return_pct != null ? `${stats.total_return_pct > 0 ? '+' : ''}${stats.total_return_pct}%` : '—'}
+          value={stats?.total_return_pct != null ? `${stats.total_return_pct > 0 ? '+' : ''}${stats.total_return_pct.toFixed(2)}%` : '—'}
           change="All-time"
           changeType={stats?.total_return_pct == null ? 'neutral' : stats.total_return_pct >= 0 ? 'positive' : 'negative'}
           icon={<BarChart3 className="h-5 w-5" />}
@@ -95,10 +95,10 @@ export function PortfolioPage() {
             {stats ? (
               <div className="space-y-4">
                 {[
-                  { label: 'Win Rate', value: stats.win_rate != null ? `${stats.win_rate}%` : '—', desc: 'Profitable trades / total trades' },
+                  { label: 'Win Rate', value: stats.win_rate != null ? `${stats.win_rate.toFixed(2)}%` : '—', desc: 'Profitable trades / total trades' },
                   { label: 'Sharpe Ratio', value: stats.sharpe_ratio ?? '—', desc: 'Risk-adjusted return' },
-                  { label: 'Max Drawdown', value: stats.max_drawdown != null ? `${stats.max_drawdown}%` : '—', desc: 'Largest peak-to-trough drop' },
-                  { label: 'Total Return', value: stats.total_return_pct != null ? `${stats.total_return_pct}%` : '—', desc: 'All-time return' },
+                  { label: 'Max Drawdown', value: stats.max_drawdown != null ? `${stats.max_drawdown.toFixed(2)}%` : '—', desc: 'Largest peak-to-trough drop' },
+                  { label: 'Total Return', value: stats.total_return_pct != null ? `${stats.total_return_pct.toFixed(2)}%` : '—', desc: 'All-time return' },
                 ].map((metric, i) => (
                   <motion.div
                     key={metric.label}

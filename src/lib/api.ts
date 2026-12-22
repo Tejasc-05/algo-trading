@@ -132,6 +132,7 @@ export interface PortfolioPerformance {
 
 export const api = {
   futuresDemo: {
+    performance: () => request<{ estimated_pnl: string | null; basis: string }>('/futures-demo/performance'),
     verify: (id: string) => request<any>(`/futures-demo/connections/${id}/verify`, { method: 'POST' }),
     list: () => request<DemoSessionView[]>('/futures-demo/sessions'),
     activate: (payload: { connection_id: string; strategy_id: string; symbol: string; timeframe: string; max_notional: number; loss_limit: number; confirm_demo: true }) =>

@@ -1,7 +1,5 @@
 import { PageIntro } from '@/components/common/PageIntro'
-import { ShieldCheck } from 'lucide-react'
-import { motion } from 'framer-motion'
-import { Bot, CheckCircle2, Key, Link2, Pause, Play, XCircle, Zap } from 'lucide-react'
+import { Bot, CheckCircle2, Key, Link2, XCircle, Zap } from 'lucide-react'
 import { StatCard } from '@/components/common/StatCard'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -11,20 +9,46 @@ import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
-import { useState } from 'react'
-import { formatCurrency } from '@/utils/formatters'
-import { cn } from '@/utils/cn'
+import { useEffect, useState } from 'react'
 import { FuturesDemoPanel } from '@/features/strategy-builder/FuturesDemoPanel'
-import { Link } from 'react-router-dom'
 
 export function LiveTradingPage() {
   const connections = useApi(() => api.exchanges.list())
-  const readiness = useApi(() => api.live.readiness())
   const exchangeConnections = (connections.data ?? []).map((e: any) => ({
     id: e.id, name: e.label || e.exchange_name, logo: e.exchange_name[0].toUpperCase(),
     connected: e.is_active, isTestnet: e.is_testnet, status: e.is_testnet ? 'Sandbox credentials saved' : 'Production credentials saved' }))
-  const activeBots: { id: string; name: string; strategy: string; status: string; trades: number; pnl: number }[] = []
-  const liveTradeFeed: { id: string; pair: string; bot: string; action: string; price: number; time: string }[] = []
+  const demoSessions = useApi(() => api.futuresDemo.list())
+  const { refetch: refreshSessions } = demoSessions
+  useEffect(() => {
+    const timer = window.setInterval(() => { void refreshSessions() }, 15000)
+    return () => window.clearInterval(timer)
+  }, [refreshSessions])
+  const runningCount = demoSessions.data?.filter(session => session.status === 'running').length
+  const [orders, setOrders] = useState<{ id: string; symbol: string; role: string; state: string; time: string; price?: string }[]>([])
+  const [feedError, setFeedError] = useState(false)
+  const performance = useApi(() => api.futuresDemo.performance())
+  const { refetch: refreshPerformance } = performance
+  useEffect(() => {
+    const timer = window.setInterval(() => { void refreshPerformance() }, 15000)
+    return () => window.clearInterval(timer)
+  }, [refreshPerformance])
+  const pnl = performance.data?.estimated_pnl == null ? null : Number(performance.data.estimated_pnl)
+  useEffect(() => {
+    if (!demoSessions.data) return
+    let cancelled = false
+    Promise.all(demoSessions.data.map(async session => {
+      const rows = await api.futuresDemo.orders(session.id)
+      return { orders: rows.map(row => ({ id: row.client_id, symbol: session.symbol, role: row.role,
+        state: row.state, time: row.created_at, price: row.result?.avgPrice })) }
+    })).then(groups => {
+      if (!cancelled) {
+        setOrders(groups.flatMap(group => group.orders).sort((a, b) => b.time.localeCompare(a.time)).slice(0, 30))
+        setFeedError(false)
+      }
+    }).catch(() => { if (!cancelled) { setFeedError(true) } })
+    return () => { cancelled = true }
+  }, [demoSessions.data])
+
   const [connectError, setConnectError] = useState<string | null>(null)
   const [connecting, setConnecting] = useState(false)
   const [environment, setEnvironment] = useState('sandbox')
@@ -32,30 +56,15 @@ export function LiveTradingPage() {
   const [verifying, setVerifying] = useState<string | null>(null)
   return (
     <div className="space-y-6 live-screen">
-      <PageIntro eyebrow="EXECUTION / EXCHANGE WORKSPACE" title="Connected. With control." description="Manage exchange credentials, check readiness and explore the futures demo."><Button variant="outline" disabled title="Live execution is disabled"><Zap className="h-4 w-4" /> Production disabled</Button></PageIntro>
-      <div className="mode-banner production"><ShieldCheck size={18} className="shrink-0" /><span><strong>Production orders disabled</strong> · Saved credentials do not activate live trading. Futures demo uses a separate exchange demo environment.</span></div>
+      <PageIntro eyebrow="EXECUTION / EXCHANGE WORKSPACE" title="Connected. With control." description="Manage exchange connections and explore the futures demo." />
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard title="Active Strategies" value="0" change="Live execution disabled" changeType="neutral" icon={<Bot className="h-5 w-5" />} />
+        <StatCard title="Active Strategies" value={runningCount == null ? '—' : String(runningCount)} change={demoSessions.error ? 'Unable to load strategies' : 'Running sessions'} changeType="neutral" icon={<Bot className="h-5 w-5" />} />
         <StatCard title="Connected Exchanges" value={connections.data ? String(exchangeConnections.length) : '—'} change="Saved connections" changeType="neutral" icon={<Link2 className="h-5 w-5" />} delay={0.1} />
-        <StatCard title="Live P&L Today" value="—" change="Live execution disabled" changeType="neutral" icon={<Zap className="h-5 w-5" />} delay={0.2} />
+        <StatCard title="Estimated P&L" value={pnl == null ? '—' : `${pnl >= 0 ? '+' : ''}${pnl.toFixed(2)} USDT`} change={performance.error ? 'Account data unavailable' : 'Account equity change since latest session start'} changeType={pnl == null ? 'neutral' : pnl >= 0 ? 'positive' : 'negative'} icon={<Zap className="h-5 w-5" />} delay={0.2} />
       </div>
 
-      <div className="live-setup-grid"><Card className="live-readiness">
-        <CardHeader><CardTitle className="text-base">Live trading readiness</CardTitle></CardHeader>
-        <CardContent className="space-y-3">
-          <p className="text-sm">Production orders are disabled while release requirements are completed. Account verification only reads Binance data.</p>
-          {readiness.loading && <p role="status" className="text-sm">Checking your account…</p>}
-          {readiness.error && <p role="alert" className="text-sm text-destructive">{readiness.error}</p>}
-          {readiness.data?.checks.map(check => <p key={check.key} className="text-sm flex gap-2">
-            {check.passed ? <CheckCircle2 className="h-4 w-4 shrink-0 text-success" /> : <XCircle className="h-4 w-4 shrink-0 text-warning" />}
-            <span>{check.passed ? `${check.key.replaceAll('_', ' ')}: complete` : check.message}</span>
-          </p>)}
-          <Link to="/settings" className="text-sm text-primary underline">Set up email verification and authenticator</Link>
-        </CardContent>
-      </Card>
-
-      <FuturesDemoPanel /></div>
+      <FuturesDemoPanel />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
@@ -63,34 +72,15 @@ export function LiveTradingPage() {
             <CardTitle className="text-base">Active Strategies</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <p className="text-sm text-muted-foreground">No live bots. Real execution is disabled.</p>
-            {activeBots.filter((b) => b.status !== 'stopped').map((bot) => (
-              <div key={bot.id} className="flex items-center justify-between p-4 rounded-lg bg-secondary/30">
-                <div className="flex items-center gap-3">
-                  <div className={cn(
-                    'flex h-10 w-10 items-center justify-center rounded-lg',
-                    bot.status === 'running' ? 'bg-success/10' : 'bg-warning/10'
-                  )}>
-                    <Bot className={cn('h-5 w-5', bot.status === 'running' ? 'text-success' : 'text-warning')} />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium">{bot.name}</p>
-                    <p className="text-xs text-muted-foreground">{bot.trades} trades · {bot.strategy}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="text-right">
-                    <p className={cn('text-sm font-mono', bot.pnl >= 0 ? 'text-success' : 'text-destructive')}>
-                      {bot.pnl >= 0 ? '+' : ''}{formatCurrency(bot.pnl)}
-                    </p>
-                    <Badge variant={bot.status === 'running' ? 'success' : 'warning'} className="text-[10px] mt-1">
-                      {bot.status}
-                    </Badge>
-                  </div>
-                  <Button variant="ghost" size="icon">
-                    {bot.status === 'running' ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                  </Button>
-                </div>
+            {demoSessions.loading && <p>Loading strategies…</p>}
+            {demoSessions.error && <p role="alert">{demoSessions.error}</p>}
+            {demoSessions.data?.filter(s => s.status !== 'stopped').length === 0 && <p className="text-sm text-muted-foreground">No active strategies.</p>}
+            {demoSessions.data?.filter(s => s.status !== 'stopped').map(s => (
+              <div key={s.id} className="flex items-center justify-between p-4 rounded-lg bg-secondary/30">
+                <div className="flex items-center gap-3"><Bot className="h-5 w-5 text-primary" />
+                  <div><p className="text-sm font-medium">{s.symbol} · {s.timeframe}</p>
+                    <p className="text-xs text-muted-foreground">{s.message}</p></div>
+                </div><Badge variant={s.status === 'running' ? 'success' : 'warning'}>{s.status}</Badge>
               </div>
             ))}
           </CardContent>
@@ -101,27 +91,14 @@ export function LiveTradingPage() {
             <CardTitle className="text-base">Live Trade Feed</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 max-h-[340px] overflow-y-auto">
-            <p className="text-sm text-muted-foreground">No live trades.</p>
-            {liveTradeFeed.map((trade, i) => (
-              <motion.div
-                key={trade.id}
-                initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
-                className="flex items-center justify-between p-3 rounded-lg bg-secondary/20 border border-border/50"
-              >
-                <div>
-                  <p className="text-sm font-medium">{trade.pair}</p>
-                  <p className="text-xs text-muted-foreground">{trade.bot}</p>
-                </div>
-                <div className="text-right">
-                  <Badge variant={trade.action === 'BUY' ? 'success' : 'destructive'} className="text-[10px]">
-                    {trade.action}
-                  </Badge>
-                  <p className="text-xs font-mono mt-1">{formatCurrency(trade.price)}</p>
-                </div>
-                <span className="text-[10px] text-muted-foreground">{trade.time}</span>
-              </motion.div>
+            {feedError && <p role="alert">Could not load order activity.</p>}
+            {!feedError && !demoSessions.loading && orders.length === 0 && <p className="text-sm text-muted-foreground">No orders yet.</p>}
+            {orders.map(order => (
+              <div key={order.id} className="flex items-center justify-between p-3 rounded-lg bg-secondary/20 border border-border/50">
+                <div><p className="text-sm font-medium">{order.symbol} · {order.role}</p>
+                  <p className="text-xs text-muted-foreground">{new Date(order.time).toLocaleString()}{order.price ? ' · ' + order.price + ' USDT' : ''}</p></div>
+                <Badge variant="outline">{order.state}</Badge>
+              </div>
             ))}
           </CardContent>
         </Card>

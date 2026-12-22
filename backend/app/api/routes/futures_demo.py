@@ -63,6 +63,27 @@ async def sessions(user=Depends(get_current_user), db=Depends(get_db)):
     return [view(session) for session in rows]
 
 
+@router.get('/performance')
+async def performance(user=Depends(get_current_user), db=Depends(get_db)):
+    rows = (await db.execute(select(DemoSession).where(DemoSession.user_id == user.id)
+        .order_by(DemoSession.created_at.desc()))).scalars()
+    seen = set()
+    total = decimal(0)
+    count = 0
+    for session in rows:
+        if session.connection_id in seen:
+            continue
+        seen.add(session.connection_id)
+        connection = await db.scalar(select(ExchangeConnection).where(
+            ExchangeConnection.id == session.connection_id, ExchangeConnection.user_id == user.id))
+        if connection is None:
+            raise AppError('CONNECTION_NOT_FOUND', 'Connection not found', 404)
+        account = await BinanceDemo(connection).account()
+        total += decimal(account['totalMarginBalance']) - decimal(session.starting_equity)
+        count += 1
+    return {'estimated_pnl': str(total) if count else None, 'basis': 'latest_session_equity_change'}
+
+
 @router.post('/sessions/{session_id}/tick')
 async def tick(session_id: str, user=Depends(get_current_user), db=Depends(get_db)):
     return view(await run_tick(db, await owned_session(db, user.id, session_id)))
@@ -85,4 +106,5 @@ async def resume(session_id: str, user=Depends(get_current_user), db=Depends(get
 async def orders(session_id: str, user=Depends(get_current_user), db=Depends(get_db)):
     await owned_session(db, user.id, session_id)
     rows = (await db.execute(select(DemoOrder).where(DemoOrder.session_id == session_id).order_by(DemoOrder.created_at.desc()))).scalars()
-    return [{'client_id': row.client_id, 'role': row.role, 'state': row.state, 'result': row.result, 'created_at': row.created_at} for row in rows]
+    return [{'client_id': row.client_id, 'role': row.role, 'state': row.state, 'result': row.result,
+        'side': row.params.get('side'), 'created_at': row.created_at} for row in rows]
